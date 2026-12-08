@@ -1,0 +1,297 @@
+{
+  "name": "[Hub OS] Subworkflow 02 — Transcrição & Resumo de Áudio (Groq Whisper Free)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### Transcrição Gratuita de Áudio (Groq Whisper)\nRecebe o binário do áudio (campo `data`) + campo opcional `modo_saida` (`transcricao` | `resumo` | `ambos`).\n1. Transcreve via Groq `whisper-large-v3-turbo`\n2. Se pedido resumo, chama o Subworkflow 01 (Roteador LLM Free)\n\nIMPORTANTE: Vincule sua credencial Groq Bearer Auth e o ID do Subworkflow 01 após importar.",
+        "height": 210,
+        "width": 470,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [0, -250],
+      "id": "b2f6c1a0-0002-4000-8000-000000000001",
+      "name": "Nota — Subworkflow de Áudio"
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [0, 0],
+      "id": "b2f6c1a0-0002-4000-8000-000000000002",
+      "name": "Execute Workflow Trigger"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/audio/transcriptions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "model",
+              "value": "whisper-large-v3-turbo"
+            },
+            {
+              "name": "language",
+              "value": "pt"
+            },
+            {
+              "name": "response_format",
+              "value": "json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [260, 0],
+      "id": "b2f6c1a0-0002-4000-8000-000000000003",
+      "name": "Transcrever Audio (Groq Whisper)",
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "CONFIGURE_IN_N8N",
+          "name": "Groq Bearer Auth (Free)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "check-resumo",
+              "leftValue": "={{ $('Execute Workflow Trigger').item.json.modo_saida || 'transcricao' }}",
+              "rightValue": "transcricao",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [520, -60],
+      "id": "b2f6c1a0-0002-4000-8000-000000000004",
+      "name": "Precisa Gerar Resumo?"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SUBWORKFLOW_01_ID",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "system_prompt": "Você resume áudios em português claro, em até 4 tópicos curtos, destacando a dúvida principal ou próximo passo.",
+            "user_message": "={{ 'Resuma a transcrição abaixo de forma objetiva:\\n\\n' + $json.text }}",
+            "temperature": 0.2
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [780, -160],
+      "id": "b2f6c1a0-0002-4000-8000-000000000005",
+      "name": "Resumir com Roteador LLM (Subworkflow 01)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "audio-ok-resumo",
+              "name": "ok",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "audio-txt-resumo",
+              "name": "texto_transcrito",
+              "value": "={{ $('Transcrever Audio (Groq Whisper)').item.json.text || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "audio-res",
+              "name": "resumo",
+              "value": "={{ $json.resposta || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1040, -160],
+      "id": "b2f6c1a0-0002-4000-8000-000000000006",
+      "name": "Retornar Transcricao e Resumo"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "audio-ok-only",
+              "name": "ok",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "audio-txt-only",
+              "name": "texto_transcrito",
+              "value": "={{ $json.text || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "audio-res-empty",
+              "name": "resumo",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [780, 40],
+      "id": "b2f6c1a0-0002-4000-8000-000000000007",
+      "name": "Retornar Apenas Transcricao"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "audio-err-ok",
+              "name": "ok",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "audio-err-txt",
+              "name": "texto_transcrito",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "audio-err-msg",
+              "name": "resumo",
+              "value": "Não foi possível transcrever o áudio neste momento.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [520, 160],
+      "id": "b2f6c1a0-0002-4000-8000-000000000008",
+      "name": "Erro na Transcricao"
+    }
+  ],
+  "connections": {
+    "Execute Workflow Trigger": {
+      "main": [
+        [
+          {
+            "node": "Transcrever Audio (Groq Whisper)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcrever Audio (Groq Whisper)": {
+      "main": [
+        [
+          {
+            "node": "Precisa Gerar Resumo?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Erro na Transcricao",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Precisa Gerar Resumo?": {
+      "main": [
+        [
+          {
+            "node": "Resumir com Roteador LLM (Subworkflow 01)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Retornar Apenas Transcricao",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resumir com Roteador LLM (Subworkflow 01)": {
+      "main": [
+        [
+          {
+            "node": "Retornar Transcricao e Resumo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "name": "subworkflow"
+    },
+    {
+      "name": "hub-os"
+    },
+    {
+      "name": "audio"
+    }
+  ]
+}

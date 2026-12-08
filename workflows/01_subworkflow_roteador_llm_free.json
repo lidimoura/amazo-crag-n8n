@@ -1,0 +1,344 @@
+{
+  "name": "[Hub OS] Subworkflow 01 — Roteador LLM Gratuito (Gemini -> Groq -> OpenRouter)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### Roteador Multi-API Gratuito (Anti-Falta de Token)\n1. Tenta Google Gemini (Header Auth)\n2. Se falhar/esgotar cota -> Groq (Bearer Auth)\n3. Se falhar -> OpenRouter :free (Bearer Auth)\n4. Fallback humano seguro se todos falharem\n\nIMPORTANTE: Após importar, vincule suas 3 credenciais no painel do n8n.",
+        "height": 220,
+        "width": 460,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [0, -260],
+      "id": "b1f6c1a0-0001-4000-8000-000000000001",
+      "name": "Nota — Como Configurar Credenciais"
+    },
+    {
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "system_prompt",
+              "type": "string"
+            },
+            {
+              "name": "user_message",
+              "type": "string"
+            },
+            {
+              "name": "temperature",
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [0, 0],
+      "id": "b1f6c1a0-0001-4000-8000-000000000002",
+      "name": "Execute Workflow Trigger"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ systemInstruction: { parts: [{ text: $json.system_prompt || 'Você é um assistente prestativo.' }] }, contents: [{ role: 'user', parts: [{ text: $json.user_message }] }], generationConfig: { temperature: $json.temperature ?? 0.3 } }) }}",
+        "options": {
+          "timeout": 25000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [280, 0],
+      "id": "b1f6c1a0-0001-4000-8000-000000000003",
+      "name": "1. Tentar Google Gemini (Free)",
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "CONFIGURE_IN_N8N",
+          "name": "Gemini Header Auth (Free)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "gemini-ok",
+              "name": "ok",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "gemini-provider",
+              "name": "provider",
+              "value": "google_gemini",
+              "type": "string"
+            },
+            {
+              "id": "gemini-resp",
+              "name": "resposta",
+              "value": "={{ $json.candidates?.[0]?.content?.parts?.[0]?.text || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [560, -120],
+      "id": "b1f6c1a0-0001-4000-8000-000000000004",
+      "name": "Formatar Saida Gemini"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'llama-3.3-70b-versatile', temperature: $('Execute Workflow Trigger').item.json.temperature ?? 0.3, messages: [{ role: 'system', content: $('Execute Workflow Trigger').item.json.system_prompt || 'Você é um assistente prestativo.' }, { role: 'user', content: $('Execute Workflow Trigger').item.json.user_message }] }) }}",
+        "options": {
+          "timeout": 25000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [560, 100],
+      "id": "b1f6c1a0-0001-4000-8000-000000000005",
+      "name": "2. Fallback Groq (Free)",
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "CONFIGURE_IN_N8N",
+          "name": "Groq Bearer Auth (Free)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "groq-ok",
+              "name": "ok",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "groq-provider",
+              "name": "provider",
+              "value": "groq",
+              "type": "string"
+            },
+            {
+              "id": "groq-resp",
+              "name": "resposta",
+              "value": "={{ $json.choices?.[0]?.message?.content || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [860, -20],
+      "id": "b1f6c1a0-0001-4000-8000-000000000006",
+      "name": "Formatar Saida Groq"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "HTTP-Referer",
+              "value": "https://encontrodagua.com"
+            },
+            {
+              "name": "X-Title",
+              "value": "Amazo CRAG Hub OS"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'google/gemini-2.0-flash-exp:free', temperature: $('Execute Workflow Trigger').item.json.temperature ?? 0.3, messages: [{ role: 'system', content: $('Execute Workflow Trigger').item.json.system_prompt || 'Você é um assistente prestativo.' }, { role: 'user', content: $('Execute Workflow Trigger').item.json.user_message }] }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [860, 200],
+      "id": "b1f6c1a0-0001-4000-8000-000000000007",
+      "name": "3. Fallback OpenRouter (:free)",
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "CONFIGURE_IN_N8N",
+          "name": "OpenRouter Bearer Auth (Free)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "or-ok",
+              "name": "ok",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "or-provider",
+              "name": "provider",
+              "value": "openrouter_free",
+              "type": "string"
+            },
+            {
+              "id": "or-resp",
+              "name": "resposta",
+              "value": "={{ $json.choices?.[0]?.message?.content || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1160, 100],
+      "id": "b1f6c1a0-0001-4000-8000-000000000008",
+      "name": "Formatar Saida OpenRouter"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fb-ok",
+              "name": "ok",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "fb-provider",
+              "name": "provider",
+              "value": "fallback_seguro",
+              "type": "string"
+            },
+            {
+              "id": "fb-resp",
+              "name": "resposta",
+              "value": "No momento nossos motores gratuitos de IA atingiram o limite temporário. Já deixei sua mensagem registrada para atendimento humano com a Lídi.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1160, 300],
+      "id": "b1f6c1a0-0001-4000-8000-000000000009",
+      "name": "Fallback Humano Seguro"
+    }
+  ],
+  "connections": {
+    "Execute Workflow Trigger": {
+      "main": [
+        [
+          {
+            "node": "1. Tentar Google Gemini (Free)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. Tentar Google Gemini (Free)": {
+      "main": [
+        [
+          {
+            "node": "Formatar Saida Gemini",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "2. Fallback Groq (Free)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Fallback Groq (Free)": {
+      "main": [
+        [
+          {
+            "node": "Formatar Saida Groq",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "3. Fallback OpenRouter (:free)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. Fallback OpenRouter (:free)": {
+      "main": [
+        [
+          {
+            "node": "Formatar Saida OpenRouter",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fallback Humano Seguro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "name": "subworkflow"
+    },
+    {
+      "name": "hub-os"
+    },
+    {
+      "name": "llm-router"
+    }
+  ]
+}
