@@ -102,9 +102,15 @@ CREATE TABLE IF NOT EXISTS public.chat_channel_tenants (
     external_user_id TEXT NOT NULL,
     tenant_id TEXT NOT NULL DEFAULT 'hub' REFERENCES public.tenants(tenant_id) ON DELETE RESTRICT,
     perfil TEXT NOT NULL DEFAULT 'lead', -- 'lead', 'cliente_consultoria', 'parceiro'
+    bot_mode TEXT NOT NULL DEFAULT 'atendimento' CHECK (bot_mode IN ('atendimento', 'transcrever', 'resumir', 'bullets', 'prompt')),
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     UNIQUE (channel, external_user_id)
 );
+
+-- Garantia idempotente para bases criadas antes da coluna bot_mode (Gotas d'Água)
+ALTER TABLE public.chat_channel_tenants
+    ADD COLUMN IF NOT EXISTS bot_mode TEXT NOT NULL DEFAULT 'atendimento'
+    CHECK (bot_mode IN ('atendimento', 'transcrever', 'resumir', 'bullets', 'prompt'));
 
 -- 6. Tabela Padrão de Memória Persistente para o n8n (Postgres Chat Memory)
 -- Use session_id = 'mazo:<chat_id>' para a Mazô privada e 'amazo:<tenant_id>:<chat_id>' para a Amazô.
