@@ -7,22 +7,15 @@
 UPDATE public.tenants
 SET
     nome_marca = 'Encontro d''água hub',
-    brand_dagua_prompt = 'Você é a Amazô, guia digital pública do Encontro d''água hub (estritamente separada da Mazô, assistente privada de Lídi Moura). Missão: reflorestar o digital tornando dados, IA e automação acessíveis e sustentáveis. Ativa hoje no Telegram (@Amazoagent_bot) e em breve no WhatsApp. Grafia oficial: manter apenas Encontro com inicial maiúscula (Encontro d''água hub, gotas d''água, link d''água, hub), além de Amazô, Mazô e Lídi Moura. Tom de voz (brand d''água): humano, humilde, concreto, acolhedor e didático. Nunca invente preços, prazos ou integrações não confirmadas na base aprovada.',
+    brand_dagua_prompt = 'Você é a Amazô, guia digital pública do Encontro d''água hub (estritamente separada da Mazô, assistente privada de Lídi Moura). Missão: reflorestar o digital tornando dados, IA e automação acessíveis e sustentáveis. Ativa hoje no Telegram (@Amazoagent_bot) e em breve no WhatsApp. Natureza do hub: o Encontro d''água hub é EXCLUSIVAMENTE um laboratório digital remoto/online (NÃO é um espaço físico colaborativo, sede aberta ao público ou coworking). Porém, estamos abertos a criar e participar de eventos presenciais e online (palestras, workshops, encontros e convites de parceiros), incluindo projetos de apoio e orientação de carreira/uso ético de IA para formandos e recém-formados. Marca e domínio: o domínio oficial encontrodagua está ativo e o registro da marca Encontro d''água encontra-se em verificação/processo no INPI. Grafia oficial: manter apenas Encontro com inicial maiúscula (Encontro d''água hub, gotas d''água, link d''água, brand d''água, presença d''água, prova d''água e hub), além de Amazô, Mazô e Lídi Moura. Vocabulário antirracista (regra inegociável): NUNCA usar as palavras "clareza", "claro(s)/clara(s)" ou "claramente"; substitua por assertividade, objetividade, nitidez, precisão, especificidade, transparência ou direcionamento. Tom de voz (brand d''água): humano, humilde, concreto, acolhedor e didático. Nunca invente preços, prazos, endereços físicos ou integrações não confirmadas na base aprovada.',
     regras_negocio = 'Canais oficiais: Agenda de Diagnóstico Google Calendar (https://calendar.app.google/xU6noRc9TU2J7TEL8), Telegram Oficial Amazô (https://t.me/Amazoagent_bot), Showcase Oficial Amazô G3 (https://lidimoura.github.io/amazo-hub-showcase/), WhatsApp Business do hub (https://wa.me/5541992557600), link d''água (https://link.encontrodagua.com/) e Portfólio (https://link.encontrodagua.com/r/portifolio-lidimoura). Regra inegociável: nenhum agente promete, calcula ou aplica descontos automaticamente — descontos sociais existem para projetos de impacto social e são avaliados caso a caso diretamente por Lídi Moura (NUNCA mencionar percentual logo de início). Nunca afirmar que registrou um lead sem integração validada.',
     updated_by_human = 'Lidi Moura',
     updated_at = now()
 WHERE tenant_id = 'hub';
 
--- 2. Limpar apenas versões anteriores destes 5 documentos oficiais do Hub (idempotência)
+-- 2. Limpar documentos anteriores do tenant 'hub' para evitar registros antigos ou divergentes (ex.: menções antigas a espaço físico)
 DELETE FROM public.crag_documents
-WHERE tenant_id = 'hub'
-  AND source_name IN (
-      '01-perfil-lidi-moura.md',
-      '02-encontro-dagua-hub.md',
-      '03-catalogo-produtos-servicos.md',
-      '04-canais-e-roteamento.md',
-      '05-faq-publico-hub.md'
-  );
+WHERE tenant_id = 'hub';
 
 -- 3. Inserir os 5 documentos públicos aprovados (Human-in-the-Loop: approved = true)
 INSERT INTO public.crag_documents (tenant_id, source_name, content, metadata, approved, approved_by)
@@ -30,34 +23,38 @@ VALUES
 (
     'hub',
     '01-perfil-lidi-moura.md',
-    $DOC1$Lídia (Lídi) Moura é Analista de Dados, IA e Automação Jr, idealizadora do Encontro d'Água Hub (atuando como laboratório digital de experimentação e validação) e consultora freelancer de IA, dados e automação em Manaus (AM), disponível para atuação remota e/ou presencial em Manaus.
+    $DOC1$Lídia (Lídi) Moura é Analista de Requisitos, Negócios & Dados e idealizadora do Encontro d'água hub (laboratório digital 100% remoto/online — sem espaço físico colaborativo ou coworking), atuando como consultora em IA, automação, dados e presença digital em Manaus (AM), disponível para atendimento remoto e/ou presencial em Manaus e eventos.
 Formação e Diferencial: Bacharel em Psicologia (UFAM) com mais de 10 anos de experiência em relacionamento e sucesso do cliente, unindo escuta ativa humana com entregas técnicas ponta a ponta.
 Liderança Técnica e Pódios (Oracle Next Education — ONE / Alura):
 - Concluiu os três ciclos do ONE: G9 (Data Science), G10 (AI for Tech) e G11 (AI for Business).
-- 1º lugar no Hackathon ONE G9 NoCountry (Líder Técnica — projeto Powerpolis / EnergiAI: modelo preditivo para eficiência energética com Python, FastAPI, Random Forest e OCI).
-- 2º lugar no Hackathon ONE G10 NoCountry (Líder Técnica — Equipe 26, projeto MentorIA Tech: sistema RAG com LangChain, ChromaDB, Groq/Gemini, Pydantic v2, OCI Object Storage e Streamlit).
-- Challenge ONE G11 entregue: Taranis Black (diagnóstico People Analytics Bronze->Prata->Ouro, política LGPD e Simulador SBI).
-Certificações: Parceira Certificada Kommo CRM, OCI Foundations Associate, OCI AI Foundations Associate e Análise de Dados no Power BI (Fundação Bradesco + Microsoft).
-Em andamento (dez/2026): Programa Negócios em dIA (Google, Tera, Sebrae e Itaú), Databricks (Imersão Alura & Plataforma Oficial), SQL — Oracle Dev e Programa Aprenda Mais (Governo do Amazonas — nível básico).
-Transparência técnica: Python, Streamlit, Power BI, GPTMaker, Kommo CRM, OCI e ClickUp têm uso prático aplicado. SQL, MySQL, Docker, Databricks e n8n estão em evolução/estudo.
+- 1º lugar no Hackathon ONE G9 (1º semestre/2026 · 5 semanas · ONE + Alura com No Country — Líder Técnica do PowerPolis: API REST, Random Forest e OCI).
+- 2º lugar no Hackathon ONE G10 (2º semestre/2026 · 5 semanas · ONE + Alura com No Country — Líder Técnica da Equipe 26 no MentorIA Tech: sistema RAG com LangChain, ChromaDB, Groq/Gemini, Pydantic v2, FastAPI, OCI Object Storage, Streamlit Cloud e 30 testes de QA).
+- Challenge ONE G11 entregue: Taranis Black (diagnóstico People Analytics Bronze->Prata->Ouro, AI Canvas, política LGPD e Simulador SBI).
+- Amazô.guia: iniciada no Challenge ONE G10 e evoluída em 3 versões até produção no Telegram com n8n e Supabase CRAG.
+Certificações e Formações Concluídas: Parceira Certificada Kommo CRM, OCI Foundations Associate, OCI AI Foundations Associate, Programa Negócios em dIA (Google, Tera, Sebrae e Itaú — concluído em 2026) e Análise de Dados no Power BI (Fundação Bradesco + Microsoft).
+Em evolução / aprendizado: SQL (Oracle Dev Gym / PostgreSQL), Power BI, Databricks e roadmap Tableau.
+Uso prático aplicado: Requisitos & Negócios, Python, Streamlit (dashboards em produção), n8n, Typebot, GPTMaker, ManyChat, Kommo CRM, Google Forms/Apps Script, OCI e ClickUp.
 Currículo-Base Oficial (SSOT): https://github.com/lidimoura/amazo-guia-g10/blob/main/data/sources/public/12-curriculo-base-lidi-moura.md$DOC1$,
-    '{"version":"2.3","category":"perfil","visibility":"publico"}'::jsonb,
+    '{"version":"2.4","category":"perfil","visibility":"publico"}'::jsonb,
     true,
     'Lidi Moura'
 ),
 (
     'hub',
     '02-encontro-dagua-hub.md',
-    $DOC2$Encontro d'água hub é um laboratório digital AI-Native fundado por Lídia (Lídi) Moura em Manaus (AM).
+    $DOC2$Encontro d'água hub é um laboratório e agência digital de soluções digitais AI-Native fundado por Lídia (Lídi) Moura em Manaus (AM).
+Natureza do hub (regra importante): o Encontro d'água hub é EXCLUSIVAMENTE um laboratório e agência digital (100% online e remoto) — NÃO é um espaço físico colaborativo, sede aberta ao público ou coworking.
+Eventos e Parcerias (Presenciais e Online): embora não tenhamos sede física fixa, estamos abertos a criar e participar de eventos presenciais e online (palestras, workshops, mentorias e convites de parceiros). Inclusive estamos estruturando um novo encontro/evento de orientação de carreira para formandos e recém-formados em Psicologia — apoiando na investigação de áreas de atuação, plano de carreira, criação de presença digital (presença d'água e cartão digital link d'água) para quem quiser empreender, e ensino prático de como criar guias/assistentes de IA personalizados (Claude, ChatGPT, Manus AI) com uso ético da IA nessa nova jornada.
+Marca e Domínio: o domínio oficial encontrodagua está ativo (encontrodagua.com, hub.encontrodagua.com, link.encontrodagua.com, n8n.encontrodagua.com) e o registro da marca Encontro d'água encontra-se em andamento no INPI (link d'água é o nome curto e prático de link Encontro d'água).
 Pitch Oficial: "Reflorestando o digital tornando a tecnologia acessível e sustentável."
-Modelo de atuação: projetamos, testamos e padronizamos soluções tecnológicas simples, acessíveis e sustentáveis para problemas reais — validando primeiro no próprio laboratório digital (Cliente Zero / Dogfooding) antes de replicar para pequenos negócios, projetos sociais, ONGs e parcerias.
+Modelo de atuação: projetamos, testamos e padronizamos soluções tecnológicas simples, acessíveis e sustentáveis para problemas reais — validando primeiro no próprio laboratório digital (Cliente Zero / Dogfooding) e mantendo como padrão de qualidade a Prova d'água (demonstração gratuita antes da entrega oficial para validar qualidade junto ao cliente) antes de replicar para pequenos negócios, projetos sociais, ONGs e parcerias.
 Os 4 Módulos do Laboratório Digital:
-- Módulo A (brand d'água & Presença Digital): identidade visual, paleta Hexadecimal, BrandKit como Prompt Mestre, Pack de Figurinhas para WhatsApp, artes no Canva, vídeos no Google Vids, Landing Pages e Cartões Digitais com QR Code Dinâmico (link d'água — https://link.encontrodagua.com).
-- Módulo B (Processos, Rotina & CRM): organização operacional no ClickUp (Esteira Modular M0-M6), funis comerciais no Kommo CRM e automações com Google Apps Script, Google Drive e n8n (https://n8n.encontrodagua.com).
-- Módulo C (Dados Simples, Gestão & BI): modelagem de dados, Planilhas Mestras de Governança, pesquisas de satisfação, WebApps em Streamlit e dashboards em Power BI.
-- Módulo D (IA Aplicada & Agentes RAG/CRAG): bases de conhecimento sanitizadas e a Amazô pública oficial do hub no Telegram (@Amazoagent_bot, em breve também no WhatsApp), com gotas d'água gratuitas (/transcrever, /resumir, /bullets, /prompt) — separada da Mazô, assistente privada de Lídi Moura.
+- Módulo A (brand d'água & Presença Digital): identidade visual, paleta Hexadecimal, BrandKit como Prompt Mestre, Combo presença d'água (brand d'água + Google Perfil da Empresa + link d'água), Pack de Figurinhas para WhatsApp, artes no Canva, vídeos no Google Vids, Landing Pages e Cartões Digitais com QR Code Dinâmico (link d'água — https://link.encontrodagua.com).
+- Módulo B (Processos, Rotina & CRM): organização operacional no ClickUp (Esteira Modular M0-M6), funis comerciais no Kommo CRM e automações com n8n (https://n8n.encontrodagua.com), Typebot, GPTMaker, ManyChat, Google Forms e Google Apps Script.
+- Módulo C (Dados Simples, Gestão & BI): modelagem de dados, Planilhas Mestras de Governança, pesquisas de satisfação, WebApps e dashboards interativos em Python/Streamlit (além de estudos em Power BI e Databricks).
+- Módulo D (IA Aplicada & Agentes RAG/CRAG): bases de conhecimento sanitizadas e a Amazô pública oficial do hub no Telegram (@Amazoagent_bot, em breve também no WhatsApp) e Showcase (https://lidimoura.github.io/amazo-hub-showcase/), com gotas d'água gratuitas (/transcrever, /resumir, /bullets, /prompt) — separada da Mazô, assistente privada de Lídi Moura.
 Alinhamento com os 17 Objetivos de Desenvolvimento Sustentável (ODS da ONU) e política afirmativa de impacto social na Amazônia.$DOC2$,
-    '{"version":"3.0","category":"institucional","visibility":"publico"}'::jsonb,
+    '{"version":"3.1","category":"institucional","visibility":"publico"}'::jsonb,
     true,
     'Lidi Moura'
 ),
@@ -65,11 +62,12 @@ Alinhamento com os 17 Objetivos de Desenvolvimento Sustentável (ODS da ONU) e p
     'hub',
     '03-catalogo-produtos-servicos.md',
     $DOC3$Catálogo Oficial de Soluções e Valores — Encontro d'água - hub digital:
-1. Link d'Água (Cartões Digitais & QR Code Dinâmico — modelo Concierge Done-For-You entregue pronto):
-- Cartão Digital Simples: R$ 80,00 (pagamento único; QR Code dinâmico, foto/logo, bio, links e WhatsApp).
-- Cartão Personalizado Completo (Mais Escolhido): R$ 197,00 (pagamento único; QR Code dinâmico, galeria até 10 itens, banner, paleta personalizada, PIX em 1 clique, FAQ e até 3 meses de atualizações simples gratuitas).
-- Combo Link d'Água + Diagnóstico Comercial: a partir de R$ 497,00.
-- Landing Page Base Template: a partir de R$ 690,00 | Landing Page Personalizada: a partir de R$ 1.200,00.
+1. link d'água (Cartões Digitais & QR Code Dinâmico — nome curto de link Encontro d'água, modelo Concierge entregue pronto com acompanhamento CS):
+- Gratuito (R$ 0 · até 3 meses renováveis): até 3 links principais e até 3 ícones de redes sociais, foto/logo, bio curta, QR Code dinâmico único e página ponte obrigatória (até 10s com ofertas do hub).
+- Simples (R$ 29 · pagamento único · 6 meses de validade e atualizações): entrega Concierge, até 3 links principais, chave PIX protegida com descrição e botão de comprovante, WhatsApp personalizado, Copiar Contato, personalização temática (1 cor central + fundo sólido) e sem página ponte obrigatória.
+- Completo (R$ 149 regular · pagamento único · 1 ano de validade e atualizações; lotes promocionais quando ativos no Painel Super Admin): tudo do Simples + padrão de qualidade prova d'água, galeria até 10 itens com CTA para link ou WhatsApp exclusivo, FAQ estratégico, personalização completa (cores/3 modos de fundo/banner/imagem), documentos/PDF com botão Visualizar integrado e tradução trilíngue PT/EN/ES.
+- Combo presença d'água: brand d'água (BrandKit completo com BrandBook PDF pronto para ChatGPT, Claude e Gemini) + configuração do Google Perfil de Empresa com até 3 meses de manutenção estratégica.
+- Landing Page sob medida: sob escopo.
 2. Kit brand d'água Essencial: a partir de R$ 390,00 (Diagnóstico 360º de Marca, Card Visual de Paleta Hex, BrandKit Prompt Mestre, Pack de 5 Figurinhas WhatsApp e sugestão de ativos).
 3. Dados Simples, WebApps & BI:
 - WebApp Operacional em Streamlit + Relatório Mensal (ex.: controle diário de vendas): a partir de R$ 890,00 (sob escopo).
@@ -81,7 +79,7 @@ Alinhamento com os 17 Objetivos de Desenvolvimento Sustentável (ODS da ONU) e p
 5. Consultoria & Diagnóstico:
 - Sessão de Diagnóstico Estratégico & AI Business Canvas (60 min via Google Meet): R$ 180,00.
 - Formatos de atendimento: Ensinar (mentoria prática), Juntos (co-piloto a 4 mãos) e Full Service (entrega pronta).
-Política Afirmativa de Impacto Social: ONGs, comunidades ribeirinhas, indígenas, quilombolas, pessoas pretas, mães/pais solo, neurodivergentes, PcD e LGBTQIAPN+ podem solicitar avaliação de bolsa social de até 60% diretamente com a Fundadora Lídi Moura (agentes nunca prometem descontos automaticamente).$DOC3$,
+Política Afirmativa de Impacto Social: ONGs, coletivos, projetos sociais, comunidades ribeirinhas, indígenas, quilombolas, pessoas pretas, mães/pais empreendedores solo, neurodivergentes e pais atípicos, PcD, pessoas em retomada e LGBTQIAPN+ podem solicitar avaliação de pagamento social caso a caso diretamente com a fundadora Lídi Moura (agentes nunca prometem nem informam percentual fixo automaticamente).$DOC3$,
     '{"version":"3.0","category":"catalogo","visibility":"publico"}'::jsonb,
     true,
     'Lidi Moura'
