@@ -62,10 +62,10 @@ Alinhamento com os 17 Objetivos de Desenvolvimento Sustentável (ODS da ONU) e p
     'hub',
     '03-catalogo-produtos-servicos.md',
     $DOC3$Catálogo Oficial de Soluções e Valores — Encontro d'água - hub digital:
-1. link d'água (Cartões Digitais & QR Code Dinâmico — nome curto de link Encontro d'água, modelo Concierge entregue pronto com acompanhamento CS):
+1. link d'água (Cartões Digitais & QR Code Dinâmico — nome curto de link Encontro d'água, modelo feito para você com acompanhamento humano / CS):
 - Gratuito (R$ 0 · até 3 meses renováveis): até 3 links principais e até 3 ícones de redes sociais, foto/logo, bio curta, QR Code dinâmico único e página ponte obrigatória (até 10s com ofertas do hub).
-- Simples (R$ 29 · pagamento único · 6 meses de validade e atualizações): entrega Concierge, até 3 links principais, chave PIX protegida com descrição e botão de comprovante, WhatsApp personalizado, Copiar Contato, personalização temática (1 cor central + fundo sólido) e sem página ponte obrigatória.
-- Completo (R$ 149 regular · pagamento único · 1 ano de validade e atualizações; lotes promocionais quando ativos no Painel Super Admin): tudo do Simples + padrão de qualidade prova d'água, galeria até 10 itens com CTA para link ou WhatsApp exclusivo, FAQ estratégico, personalização completa (cores/3 modos de fundo/banner/imagem), documentos/PDF com botão Visualizar integrado e tradução trilíngue PT/EN/ES.
+- Simples (R$ 29 · pagamento único · 6 meses de validade e atualizações): feito para você com acompanhamento humano, até 3 links principais, chave PIX protegida com descrição e botão de comprovante, WhatsApp personalizado, Copiar Contato, personalização temática (1 cor central com subtons), sem página ponte obrigatória e presente d'água (brinde: imagem personalizada no plano de fundo).
+- Completo (R$ 149 regular · pagamento único · 1 ano de validade e atualizações; lotes promocionais quando ativos no Painel Super Admin): tudo do Simples + padrão de qualidade prova d'água + presente d'água (bônus: consultoria estratégica exclusiva com Lídi Moura, PO do link d'água + revisão estratégica da bio e botões), galeria até 10 itens com CTA para link ou WhatsApp exclusivo, FAQ estratégico, personalização completa (cores/3 modos de fundo/banner/imagem), documentos/PDF com botão Visualizar integrado e tradução trilíngue PT/EN/ES.
 - Campanha de lançamento do Completo (quando ativa no site): 1º lote R$ 87 para as 10 primeiras vagas e 2º lote R$ 97 até 25/12/2026 (prorrogável até 31/01/2027); depois volta ao valor regular de R$ 149. A Amazô sempre orienta conferir o lote vigente na LP https://link.encontrodagua.com e nunca inventa lote, vaga restante ou desconto.
 - Combo presença d'água: brand d'água (BrandKit completo com BrandBook PDF pronto para ChatGPT, Claude e Gemini) + configuração do Google Perfil de Empresa com até 3 meses de manutenção estratégica.
 - Landing Page sob medida: sob escopo.
@@ -81,7 +81,7 @@ Alinhamento com os 17 Objetivos de Desenvolvimento Sustentável (ODS da ONU) e p
 - Sessão de Diagnóstico Estratégico & AI Business Canvas (60 min via Google Meet): R$ 180,00.
 - Formatos de atendimento: Ensinar (mentoria prática), Juntos (co-piloto a 4 mãos) e Full Service (entrega pronta).
 Política Afirmativa de Impacto Social: ONGs, coletivos, projetos sociais, comunidades ribeirinhas, indígenas, quilombolas, pessoas pretas, mães/pais empreendedores solo, neurodivergentes e pais atípicos, PcD, pessoas em retomada e LGBTQIAPN+ podem solicitar avaliação de pagamento social caso a caso diretamente com a fundadora Lídi Moura (agentes nunca prometem nem informam percentual fixo automaticamente).$DOC3$,
-    '{"version":"3.1","category":"catalogo","visibility":"publico"}'::jsonb,
+    '{"version":"3.2","category":"catalogo","visibility":"publico"}'::jsonb,
     true,
     'Lidi Moura'
 ),
@@ -108,11 +108,11 @@ Regra de encaminhamento: exibir os links diretos acima conforme a necessidade da
     'hub',
     '05-faq-publico-hub.md',
     $DOC5$Perguntas Frequentes (FAQ) — Encontro d'água - hub digital:
-- Como funciona a entrega do Link d'Água? Diferente de plataformas onde você configura tudo sozinho, o Link d'Água é entregue no modelo Concierge (Done-For-You): mini-site e QR Code dinâmico configurados, revisados por QA e prontos para usar.
+- Como funciona a entrega do link d'água? Diferente de plataformas onde você configura tudo sozinho(a), o link d'água é feito para você com acompanhamento humano: cartão digital e QR Code dinâmico configurados, revisados na prova d'água e prontos para usar.
 - E se o cliente não tiver documentos, catálogo ou regras organizados? Como Analista de Dados, a Lídi Moura estrutura do zero a documentação, catálogo, FAQ e regras de negócio antes de configurar o agente de IA, CRM ou painel.
 - Como funciona a entrada em projetos sob medida? Os projetos iniciam após alinhamento de escopo/proposta (com sinal de 30% a 50% conforme contrato) e organização no ClickUp seguindo a Esteira Modular M0-M6 e métrica de sucesso STAR na voz do cliente.
 - Existe suporte pós-entrega ou para presença orgânica (Google Perfil de Empresa)? Sim, configuramos o Google Perfil de Empresa e fluxos de manutenção/respostas alinhados ao Brand d'Água da marca.$DOC5$,
-    '{"version":"2.3","category":"faq","visibility":"publico"}'::jsonb,
+    '{"version":"2.4","category":"faq","visibility":"publico"}'::jsonb,
     true,
     'Lidi Moura'
 ),
@@ -120,7 +120,7 @@ Regra de encaminhamento: exibir os links diretos acima conforme a necessidade da
     'hub',
     '06-link-dagua-status-atual.md',
     $DOC6$link d'água — Status Atual e Recursos Públicos (atualizado em 21/12/2026):
-- O que é: cartão de visitas digital + QR Code dinâmico único (similar ao Linktree em conceito, porém entregue pronto no modelo Concierge com acompanhamento humano / Sucesso do Cliente — CS), criado pelo Encontro d'água hub. O nome link d'água é a versão curta e prática de link Encontro d'água.
+- O que é: cartão de visitas digital + QR Code dinâmico único (similar ao Linktree em conceito, porém feito para você com acompanhamento humano / Sucesso do Cliente — CS), primeiro case de produto SaaS validado em produção liderado por Lídi Moura como PO (Product Owner) no Encontro d'água hub. O nome link d'água é a versão curta e prática de link Encontro d'água.
 - Onde experimentar e ver exemplos reais:
   - Página principal (LP trilíngue PT/EN/ES): https://link.encontrodagua.com — muitos recursos já podem ser testados na própria página (como a troca de idioma).
   - Galeria/vitrine de cartões: https://link.encontrodagua.com/gallery — cartões reais em moldura de celular, organizados por categorias (Negócios, Portfólio, Serviços, Eventos, Impacto Social e Parceiros).
@@ -137,11 +137,13 @@ Regra de encaminhamento: exibir os links diretos acima conforme a necessidade da
   - Tradução trilíngue PT/EN/ES para alcance na América Latina e público internacional (no Completo).
   - Avaliações de clientes na LP, com opção de compartilhar o link do cartão como case de sucesso.
 - Padrão de qualidade prova d'água: demonstração gratuita antes da entrega oficial para o cliente validar cada detalhe com segurança.
+- Diferenciais presente d'água: no Plano Simples, imagem personalizada no plano de fundo (brinde); no Plano Completo, consultoria estratégica exclusiva com Lídi Moura (PO do link d'água) + revisão estratégica da bio e dos títulos dos botões.
+- Onboarding, CS & Termo LGPD (base oficial para Data Lake): documentado em docs/GUIA_ONBOARDING_CS_TERMO_LGPD.md no repositório link-dagua (PDF no Canva será conectado assim que o brand d'água do hub for concluído).
 - Infraestrutura e privacidade: hospedagem profissional com suporte a uso comercial, cabeçalhos HTTP de segurança ativos e compromisso com a LGPD (Lei Geral de Proteção de Dados).
 - Roadmap "em breve" (sem prometer data fixa): página ponte exclusiva personalizada para o plano Completo; tema noturno/luminoso opcional nos cartões digitais.
 - Como contratar: preenchendo o formulário "Crie o seu" na LP https://link.encontrodagua.com (a equipe recebe o contato e retorna) ou chamando no WhatsApp Business do hub: https://wa.me/5541992557600.
 - Regra de comunicação: a Amazô nunca afirma que um lead foi registrado automaticamente, a menos que a própria pessoa tenha preenchido e enviado o formulário da LP.$DOC6$,
-    '{"version":"1.0","category":"produto","visibility":"publico"}'::jsonb,
+    '{"version":"1.1","category":"produto","visibility":"publico"}'::jsonb,
     true,
     'Lidi Moura'
 );

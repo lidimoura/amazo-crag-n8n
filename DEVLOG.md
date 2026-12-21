@@ -1,5 +1,12 @@
 # DEVLOG — amazo-crag-n8n
 
+## [2026-12-21] — Alinhamento `V10.25.1` (`feito para você`, `presente d'água` & PO Lídi Moura)
+
+- **Seed `supabase/seed_hub_crag_documents.sql` atualizado e reaplicado em produção (`bcdyxnauokxikrtmhnlm`):**
+  - `03-catalogo-produtos-servicos.md` (`v3.2`): substituído *"Concierge"* por **"feito para você com acompanhamento humano"** e adicionados os bônus **`presente d'água`** (Simples: imagem personalizada no fundo; Completo: consultoria estratégica com Lídi Moura, *PO* + revisão de bio e botões).
+  - `05-faq-publico-hub.md` (`v2.4`): alinhado à grafia `link d'água` e ao modelo *"feito para você"*.
+  - `06-link-dagua-status-atual.md` (`v1.1`): incluído posicionamento de Lídi Moura como *PO* do case validado em produção e ponteiro para `docs/GUIA_ONBOARDING_CS_TERMO_LGPD.md` (futuro Data Lake).
+
 ## [2026-12-21] — SSOT `link d'água` pós-migração Cloudflare + seed aplicado em produção
 
 - **Sincronização ao vivo no Supabase (`bcdyxnauokxikrtmhnlm`):** aplicado `supabase/seed_hub_crag_documents.sql` em produção (antes a base da Amazô estava defasada desde `2026-12-10`, com 5 documentos antigos e catálogo `v3.0`). Agora a tabela `public.crag_documents` (`tenant_id = 'hub'`) conta com **6 documentos aprovados** (`approved = true`).
