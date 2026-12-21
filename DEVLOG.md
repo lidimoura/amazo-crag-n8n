@@ -1,5 +1,12 @@
 # DEVLOG — amazo-crag-n8n
 
+## [2026-12-21] — Alinhamento `V10.25.2` (CS/PO em todos os planos, especificações de mídia/24 redes & Catálogo WhatsApp)
+
+- **Seed `supabase/seed_hub_crag_documents.sql` atualizado e reaplicado em produção (`bcdyxnauokxikrtmhnlm`):**
+  - `03-catalogo-produtos-servicos.md` (`v3.3`): *"feito para você por especialista dedicada em Sucesso do Cliente (CS)"*, `prova d'água` gratuita e atenção dedicada da *PO* em **todos** os planos (Gratuito, Simples e Completo).
+  - `04-canais-e-roteamento.md`: incluído link oficial do Catálogo WhatsApp Business (`https://wa.me/c/5541992557600`).
+  - `06-link-dagua-status-atual.md` (`v1.2`): incluídas dimensões/formatos de mídia (`5 MB`, `1:1`, `9:16`, `16:9`, `4:5`), bordas/fundos/temas, 8 plataformas incorporadas, 4 pontos de WhatsApp personalizado, 24 redes sociais automáticas e novo rodapé *"Crie o seu cartão de visitas digital!"*.
+
 ## [2026-12-21] — Alinhamento `V10.25.1` (`feito para você`, `presente d'água` & PO Lídi Moura)
 
 - **Seed `supabase/seed_hub_crag_documents.sql` atualizado e reaplicado em produção (`bcdyxnauokxikrtmhnlm`):**
