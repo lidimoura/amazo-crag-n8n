@@ -1,5 +1,13 @@
 # DEVLOG — amazo-crag-n8n
 
+## [2026-12-21] — SSOT `link d'água` pós-migração Cloudflare + seed aplicado em produção
+
+- **Sincronização ao vivo no Supabase (`bcdyxnauokxikrtmhnlm`):** aplicado `supabase/seed_hub_crag_documents.sql` em produção (antes a base da Amazô estava defasada desde `2026-12-10`, com 5 documentos antigos e catálogo `v3.0`). Agora a tabela `public.crag_documents` (`tenant_id = 'hub'`) conta com **6 documentos aprovados** (`approved = true`).
+- **Atualizações em `supabase/seed_hub_crag_documents.sql`:**
+  - `03-catalogo-produtos-servicos.md` (`v3.1`): adicionada regra da campanha de lançamento do Completo (1º lote R$ 87 para as 10 primeiras vagas; 2º lote R$ 97 até 25/12/2026, prorrogável até 31/01/2027; valor regular R$ 149) com trava para a Amazô sempre orientar conferir o lote vigente na LP e nunca inventar vaga ou desconto.
+  - `04-canais-e-roteamento.md` (`v2.4`): adicionada a rota oficial da galeria/vitrine (`https://link.encontrodagua.com/gallery`).
+  - `06-link-dagua-status-atual.md` (`v1.0`, novo): visão consolidada do `link d'água` pós-migração para Cloudflare Workers (recursos ativos, padrão de qualidade prova d'água, compromisso LGPD, roadmap "em breve" sem datas fixas, canais de contratação e regra de não afirmar registro de lead fora do formulário da LP).
+
 ## [2026-12-09] — AMAZÔ PÚBLICA G3 (`v1.1` → `v1.2` GOTAS D'ÁGUA) + SEPARAÇÃO ESTRITA MAZÔ vs. AMAZÔ 🌊🎙️
 
 - **Separação Arquitetural Estrita & Linhagem (3 Gerações):**

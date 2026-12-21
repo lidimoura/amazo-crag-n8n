@@ -17,7 +17,7 @@ WHERE tenant_id = 'hub';
 DELETE FROM public.crag_documents
 WHERE tenant_id = 'hub';
 
--- 3. Inserir os 5 documentos públicos aprovados (Human-in-the-Loop: approved = true)
+-- 3. Inserir os 6 documentos públicos aprovados (Human-in-the-Loop: approved = true)
 INSERT INTO public.crag_documents (tenant_id, source_name, content, metadata, approved, approved_by)
 VALUES
 (
@@ -66,6 +66,7 @@ Alinhamento com os 17 Objetivos de Desenvolvimento Sustentável (ODS da ONU) e p
 - Gratuito (R$ 0 · até 3 meses renováveis): até 3 links principais e até 3 ícones de redes sociais, foto/logo, bio curta, QR Code dinâmico único e página ponte obrigatória (até 10s com ofertas do hub).
 - Simples (R$ 29 · pagamento único · 6 meses de validade e atualizações): entrega Concierge, até 3 links principais, chave PIX protegida com descrição e botão de comprovante, WhatsApp personalizado, Copiar Contato, personalização temática (1 cor central + fundo sólido) e sem página ponte obrigatória.
 - Completo (R$ 149 regular · pagamento único · 1 ano de validade e atualizações; lotes promocionais quando ativos no Painel Super Admin): tudo do Simples + padrão de qualidade prova d'água, galeria até 10 itens com CTA para link ou WhatsApp exclusivo, FAQ estratégico, personalização completa (cores/3 modos de fundo/banner/imagem), documentos/PDF com botão Visualizar integrado e tradução trilíngue PT/EN/ES.
+- Campanha de lançamento do Completo (quando ativa no site): 1º lote R$ 87 para as 10 primeiras vagas e 2º lote R$ 97 até 25/12/2026 (prorrogável até 31/01/2027); depois volta ao valor regular de R$ 149. A Amazô sempre orienta conferir o lote vigente na LP https://link.encontrodagua.com e nunca inventa lote, vaga restante ou desconto.
 - Combo presença d'água: brand d'água (BrandKit completo com BrandBook PDF pronto para ChatGPT, Claude e Gemini) + configuração do Google Perfil de Empresa com até 3 meses de manutenção estratégica.
 - Landing Page sob medida: sob escopo.
 2. Kit brand d'água Essencial: a partir de R$ 390,00 (Diagnóstico 360º de Marca, Card Visual de Paleta Hex, BrandKit Prompt Mestre, Pack de 5 Figurinhas WhatsApp e sugestão de ativos).
@@ -80,7 +81,7 @@ Alinhamento com os 17 Objetivos de Desenvolvimento Sustentável (ODS da ONU) e p
 - Sessão de Diagnóstico Estratégico & AI Business Canvas (60 min via Google Meet): R$ 180,00.
 - Formatos de atendimento: Ensinar (mentoria prática), Juntos (co-piloto a 4 mãos) e Full Service (entrega pronta).
 Política Afirmativa de Impacto Social: ONGs, coletivos, projetos sociais, comunidades ribeirinhas, indígenas, quilombolas, pessoas pretas, mães/pais empreendedores solo, neurodivergentes e pais atípicos, PcD, pessoas em retomada e LGBTQIAPN+ podem solicitar avaliação de pagamento social caso a caso diretamente com a fundadora Lídi Moura (agentes nunca prometem nem informam percentual fixo automaticamente).$DOC3$,
-    '{"version":"3.0","category":"catalogo","visibility":"publico"}'::jsonb,
+    '{"version":"3.1","category":"catalogo","visibility":"publico"}'::jsonb,
     true,
     'Lidi Moura'
 ),
@@ -92,13 +93,14 @@ Política Afirmativa de Impacto Social: ONGs, coletivos, projetos sociais, comun
 - Amazô Oficial do hub no Telegram (@Amazoagent_bot — ativa hoje com gotas d'água gratuitas; em breve no WhatsApp): https://t.me/Amazoagent_bot
 - Showcase Oficial da Amazô (evolução pós-G10 com playground ao vivo): https://lidimoura.github.io/amazo-hub-showcase/
 - WhatsApp Business Oficial do hub (contratar link d'água, Agentes de IA, Kommo CRM ou Teste Prova d'Água): https://wa.me/5541992557600
-- Vitrine link d'água: https://link.encontrodagua.com/
+- LP link d'água (trilíngue PT/EN/ES): https://link.encontrodagua.com/
+- Galeria/vitrine de cartões: https://link.encontrodagua.com/gallery
 - Portfólio Oficial Lídi Moura: https://link.encontrodagua.com/r/portifolio-lidimoura
 - GitHub da Organização: https://github.com/encontro-dagua-hub
 - GitHub Pessoal: https://github.com/lidimoura
 - LinkedIn Oficial: https://www.linkedin.com/in/lidimoura/
 Regra de encaminhamento: exibir os links diretos acima conforme a necessidade da pessoa. Nunca afirmar que um lead foi registrado automaticamente sem confirmação de integração ativa.$DOC4$,
-    '{"version":"2.3","category":"canais","visibility":"publico"}'::jsonb,
+    '{"version":"2.4","category":"canais","visibility":"publico"}'::jsonb,
     true,
     'Lidi Moura'
 ),
@@ -111,6 +113,35 @@ Regra de encaminhamento: exibir os links diretos acima conforme a necessidade da
 - Como funciona a entrada em projetos sob medida? Os projetos iniciam após alinhamento de escopo/proposta (com sinal de 30% a 50% conforme contrato) e organização no ClickUp seguindo a Esteira Modular M0-M6 e métrica de sucesso STAR na voz do cliente.
 - Existe suporte pós-entrega ou para presença orgânica (Google Perfil de Empresa)? Sim, configuramos o Google Perfil de Empresa e fluxos de manutenção/respostas alinhados ao Brand d'Água da marca.$DOC5$,
     '{"version":"2.3","category":"faq","visibility":"publico"}'::jsonb,
+    true,
+    'Lidi Moura'
+),
+(
+    'hub',
+    '06-link-dagua-status-atual.md',
+    $DOC6$link d'água — Status Atual e Recursos Públicos (atualizado em 21/12/2026):
+- O que é: cartão de visitas digital + QR Code dinâmico único (similar ao Linktree em conceito, porém entregue pronto no modelo Concierge com acompanhamento humano / Sucesso do Cliente — CS), criado pelo Encontro d'água hub. O nome link d'água é a versão curta e prática de link Encontro d'água.
+- Onde experimentar e ver exemplos reais:
+  - Página principal (LP trilíngue PT/EN/ES): https://link.encontrodagua.com — muitos recursos já podem ser testados na própria página (como a troca de idioma).
+  - Galeria/vitrine de cartões: https://link.encontrodagua.com/gallery — cartões reais em moldura de celular, organizados por categorias (Negócios, Portfólio, Serviços, Eventos, Impacto Social e Parceiros).
+  - Exemplo vivo (portfólio da fundadora): https://link.encontrodagua.com/r/portifolio-lidimoura
+- Recursos ativos hoje:
+  - QR Code dinâmico único: código gráfico que encaminha para um link inteligente do link d'água e pode ter o destino atualizado sem precisar reimprimir o material.
+  - Página ponte (até 10s, com botão para seguir direto ao destino): obrigatória apenas no plano Gratuito, com ofertas e novidades do hub.
+  - Chave PIX protegida com descrição (titular/banco/orientação) e botão exclusivo para enviar o comprovante no WhatsApp.
+  - Botão Copiar Contato (cola o número do negócio direto na agenda do celular).
+  - WhatsApp com mensagem personalizada.
+  - Galeria até 10 itens (serviços, produtos, eventos, portfólio, projetos) com botão CTA para link ou WhatsApp exclusivo (no Completo).
+  - FAQ em formato sanfona estratégico para responder dúvidas e converter contatos.
+  - Documentos/PDF com título, descrição, botão CTA e botão Visualizar integrado (no Completo).
+  - Tradução trilíngue PT/EN/ES para alcance na América Latina e público internacional (no Completo).
+  - Avaliações de clientes na LP, com opção de compartilhar o link do cartão como case de sucesso.
+- Padrão de qualidade prova d'água: demonstração gratuita antes da entrega oficial para o cliente validar cada detalhe com segurança.
+- Infraestrutura e privacidade: hospedagem profissional com suporte a uso comercial, cabeçalhos HTTP de segurança ativos e compromisso com a LGPD (Lei Geral de Proteção de Dados).
+- Roadmap "em breve" (sem prometer data fixa): página ponte exclusiva personalizada para o plano Completo; tema noturno/luminoso opcional nos cartões digitais.
+- Como contratar: preenchendo o formulário "Crie o seu" na LP https://link.encontrodagua.com (a equipe recebe o contato e retorna) ou chamando no WhatsApp Business do hub: https://wa.me/5541992557600.
+- Regra de comunicação: a Amazô nunca afirma que um lead foi registrado automaticamente, a menos que a própria pessoa tenha preenchido e enviado o formulário da LP.$DOC6$,
+    '{"version":"1.0","category":"produto","visibility":"publico"}'::jsonb,
     true,
     'Lidi Moura'
 );
