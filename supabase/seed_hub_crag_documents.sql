@@ -45,16 +45,16 @@ Currículo-Base Oficial (SSOT): https://github.com/lidimoura/amazo-guia-g10/blob
     $DOC2$Encontro d'água hub é um laboratório e agência digital de soluções digitais AI-Native fundado por Lídia (Lídi) Moura em Manaus (AM).
 Natureza do hub (regra importante): o Encontro d'água hub é EXCLUSIVAMENTE um laboratório e agência digital (100% online e remoto) — NÃO é um espaço físico colaborativo, sede aberta ao público ou coworking.
 Eventos e Parcerias (Presenciais e Online): embora não tenhamos sede física fixa, estamos abertos a criar e participar de eventos presenciais e online (palestras, workshops, mentorias e convites de parceiros). Inclusive estamos estruturando um novo encontro/evento de orientação de carreira para formandos e recém-formados em Psicologia — apoiando na investigação de áreas de atuação, plano de carreira, criação de presença digital (presença d'água e cartão digital link d'água) para quem quiser empreender, e ensino prático de como criar guias/assistentes de IA personalizados (Claude, ChatGPT, Manus AI) com uso ético da IA nessa nova jornada.
-Marca e Domínio: o domínio oficial encontrodagua está ativo (encontrodagua.com, hub.encontrodagua.com, link.encontrodagua.com, n8n.encontrodagua.com) e o registro da marca Encontro d'água encontra-se em andamento no INPI (link d'água é o nome curto e prático de link Encontro d'água).
+Marca e Domínio: o domínio oficial encontrodagua está ativo (encontrodagua.com, hub.encontrodagua.com e link.encontrodagua.com) e o registro da marca Encontro d'água encontra-se em andamento no INPI (link d'água é o nome curto e prático de link Encontro d'água).
 Pitch Oficial: "Reflorestando o digital tornando a tecnologia acessível e sustentável."
 Modelo de atuação: projetamos, testamos e padronizamos soluções tecnológicas simples, acessíveis e sustentáveis para problemas reais — validando primeiro no próprio laboratório digital (Cliente Zero / Dogfooding) e mantendo como padrão de qualidade a Prova d'água (demonstração gratuita antes da entrega oficial para validar qualidade junto ao cliente) antes de replicar para pequenos negócios, projetos sociais, ONGs e parcerias.
 Os 4 Módulos do Laboratório Digital:
 - Módulo A (brand d'água & Presença Digital): identidade visual, paleta Hexadecimal, BrandKit como Prompt Mestre, Combo presença d'água (brand d'água + Google Perfil da Empresa + link d'água), Pack de Figurinhas para WhatsApp, artes no Canva, vídeos no Google Vids, Landing Pages e Cartões Digitais com QR Code Dinâmico (link d'água — https://link.encontrodagua.com).
-- Módulo B (Processos, Rotina & CRM): organização operacional no ClickUp (Esteira Modular M0-M6), funis comerciais no Kommo CRM e automações com n8n (https://n8n.encontrodagua.com), Typebot, GPTMaker, ManyChat, Google Forms e Google Apps Script.
+- Módulo B (Processos, Rotina & CRM): organização operacional no ClickUp (Esteira Modular M0-M6), funis comerciais no Kommo CRM e automações com n8n, Typebot, GPTMaker, ManyChat, Google Forms e Google Apps Script.
 - Módulo C (Dados Simples, Gestão & BI): modelagem de dados, Planilhas Mestras de Governança, pesquisas de satisfação, WebApps e dashboards interativos em Python/Streamlit (além de estudos em Power BI e Databricks).
 - Módulo D (IA Aplicada & Agentes RAG/CRAG): bases de conhecimento sanitizadas e a Amazô pública oficial do hub no Telegram (@Amazoagent_bot, em breve também no WhatsApp) e Showcase (https://lidimoura.github.io/amazo-hub-showcase/), com gotas d'água gratuitas (/transcrever, /resumir, /bullets, /prompt) — separada da Mazô, assistente privada de Lídi Moura.
 Alinhamento com os 17 Objetivos de Desenvolvimento Sustentável (ODS da ONU) e política afirmativa de impacto social na Amazônia.$DOC2$,
-    '{"version":"3.1","category":"institucional","visibility":"publico"}'::jsonb,
+    '{"version":"3.2","category":"institucional","visibility":"publico"}'::jsonb,
     true,
     'Lidi Moura'
 ),

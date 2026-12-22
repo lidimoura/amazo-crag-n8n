@@ -1,5 +1,9 @@
 # DEVLOG — amazo-crag-n8n
 
+## [2026-12-21] — Blindagem `V10.25.3` (remoção de URL interna n8n do doc público `02`)
+
+- Removida a URL interna `n8n.encontrodagua.com` de `02-encontro-dagua-hub.md` (`v3.2`) no seed local e no Supabase em produção, mantendo apenas canais públicos voltados ao cliente.
+
 ## [2026-12-21] — Alinhamento `V10.25.2` (CS/PO em todos os planos, especificações de mídia/24 redes & Catálogo WhatsApp)
 
 - **Seed `supabase/seed_hub_crag_documents.sql` atualizado e reaplicado em produção (`bcdyxnauokxikrtmhnlm`):**
