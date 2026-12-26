@@ -1,5 +1,80 @@
 # DEVLOG — amazo-crag-n8n
 
+## [2026-12-26] — Hotfix Mazô `v1.3`: Memória Limpa Anti-400 (Gemini 3), Fallback Groq `llama-3.3-70b-versatile` & Guardrails de QA (`pnlkFsWccLd6RpqV`)
+
+- **Incidente diagnosticado nas execuções `#136` (`25/12 18:24`, `/canais`) e `#137` (`25/12 21:51`, `?`):**
+  1. `Postgres Chat Memory` (`contextWindowLength: 10`) gravava `AIMessage(tool_calls)` e `ToolMessage` SQL brutos (`19.109` tokens) em `public.n8n_chat_histories` (`mazo:<OWNER_CHAT_ID>`). Quando a janela deslizante cortou o `HumanMessage` inicial, uma chamada de ferramenta órfã ficou no topo do histórico e fez o `Google Gemini Chat Model` (`models/gemini-3-flash-preview`) retornar `[400 Bad Request] Please ensure that function call turn comes immediately after a user turn or after a function response turn`.
+  2. `Groq Chat Model` (fallback) estava sem `model` explícito e usava o padrão descontinuado `llama3-8b-8192` (`8k` tokens < `19.109` tokens), derrubando também a rota reserva.
+- **Correção publicada (`liveVersionId = a68e7421-d42d-463a-be5a-d8bd06c206c6`):**
+  - Removido `Postgres Chat Memory` e substituído por **`Carregar Historico Limpo Mazo`** (lê até `12` turnos `human`/`ai` sem `tool_calls`, compatível com `message.content` e `message.data.content`) + **`Salvar Historico Limpo Mazo`** (limpa órfãos da sessão `mazo:` e grava apenas texto limpo após o envio no Telegram, `Y = 144 > -64`, `onError: continueRegularOutput`, `retryOnFail 3x/2s`).
+  - `Google Gemini Chat Model` fixado em `models/gemini-3-flash-preview` (`temperature: 0.3`) e `Groq Chat Model` atualizado para `llama-3.3-70b-versatile` (`temperature: 0.3`).
+  - `retryOnFail: true` (`3x/2s`) estendido para as 3 ferramentas operacionais (`Listar Clientes Ativos Link dAgua`, `Listar Cartoes Digitais Ativos`, `Listar Leads Recentes Link dAgua`).
+  - **Guardrails dos achados de QA (`/dados` e `/nexus`):** adicionado filtro determinístico anti-radical `clar-` em `Send a text message` e `Salvar Historico Limpo Mazo`, além de regra explícita no `systemMessage` proibindo afirmar gravação em `mazo_po_decisions_backlog` ou ClickUp enquanto ferramentas de escrita não estiverem conectadas (Onda 3).
+- **Validação concluída (`PASS`):** execução `#143` (`/canais prorrogação do lote R$ 97`) aprovada ao vivo no `@MazoHub_bot` com memória limpa preservada e zero radical `clar-`.
+
+## [2026-12-24] — Etapa 1C: Mazô PO & Gerente do `link d'água` Conectada à Camada Ouro (`pnlkFsWccLd6RpqV`)
+
+- **Workflow atualizado e publicado:** `[Hub OS] Mazô - telegram` (`pnlkFsWccLd6RpqV`, `liveVersionId = 14c6fb13-a930-4d25-aadf-c66311d41069`).
+- **Novo papel e modos integrados no `AI Agent`:**
+  - Braço direito privado da CEO/PO Lídi Moura (`chat_id = <OWNER_CHAT_ID>`), Mentora PO/PM, cérebro `hub-os-guIA` e gerente do `link d'água` na `SSOT V10.29.0` (descartando tabela legada `R$ 80/197` e LP legada `hub.encontrodagua.com`, com vocabulário antirracista sem radical `clar-` e grafia oficial).
+  - Modos ativos: `/po`, `/pitch`, `/canais`, `/nexus`, `/dados`.
+- **3 novas ferramentas (*Tools* `postgresTool`) lendo ao vivo a Camada Ouro:**
+  - `Consultar Data Lake Hub` (`public.gold_mazo_private_knowledge`: `private_mazo` + `public_amazo` aprovados).
+  - `Consultar Resumo e BI Link dAgua` (`public.vw_gold_linkdagua_resumo` + `public.gold_po_bi_metrics` em tempo real).
+  - `Consultar Cofre PO e Ideias` (`public.mazo_po_decisions_backlog`).
+  - Mantidas as 3 ferramentas operacionais anteriores (`Listar Clientes Ativos Link dAgua`, `Listar Cartoes Digitais Ativos`, `Listar Leads Recentes Link dAgua`) + ativado `retryOnFail` (`3x / 2000ms`) em `Send a text message`.
+
+## [2026-12-24] — Etapa 1B: Blindagem Amazô LP, Seed Silver (`V10.29.0` + `private_mazo`) & Vetorizador Prata (`Gemini 768d`)
+
+- **Cofre PO (`public.mazo_po_decisions_backlog`):** registrada 1ª ideia futura (*Radar Omnichannel de Atualizações pela Mazô*, ID `37966582-cc46-4c2a-a87b-5eacf52f9d20`).
+- **Blindagem da Amazô LP/Galeria (`OY4KiFMcYJRGzxo4`):** nó `Buscar Contexto CRAG e Oferta` atualizado e publicado (`liveVersionId = 0a0de1de-c0f5-4a16-875b-091e13401b69`) para ler exclusivamente `public.gold_amazo_public_knowledge` com `retryOnFail` (`3x / 2000ms`), antes da carga de qualquer documento privado.
+- **Seed da Camada Prata (`supabase/03_seed_datalake_silver_v1.sql`):**
+  - Backfill de linhagem (`source_repo` / `source_path`) nas 6 linhas públicas existentes.
+  - Upsert idempotente de 5 documentos canônicos: `07-contexto-amazo-linkdagua-v10-29.md` (`public_amazo`) + 4 documentos `private_mazo` (`mazo-01-diretrizes-mestras-v2.md`, `mazo-02-glossario-po-pm-e-esteira.md`, `mazo-03-framework-dagua-pitch-cnv.md`, `mazo-04-playbook-po-e-escuta.md`).
+- **Novo Workflow ELT (`[Hub OS] Data Lake — Vetorizador Prata (Gemini 768d)` · `3scTmzilPRdT7jba`):**
+  - 5 nós (`Executar Manualmente` + `Agendamento 6h (Manaus)` → `Buscar Docs Pendentes` → `Gerar Embedding Gemini 768d` → `Gravar Vetor e Hash na Prata`), `timezone = America/Manaus`, tags `hub-os`, `datalake`, `elt`.
+  - Publicado (`liveVersionId = d7873999-ae1f-453b-8af5-082825337332`) e executado ao vivo com `status: "success"` em `4,4s` (Execução `#118`, processando os 11 documentos aprovados).
+- **Verificação final pendente:** execução da bateria SQL de auditoria e prova matemática de 0% vazamento (`private_mazo` vs `public_amazo`) no SQL Editor do Supabase pela CEO.
+
+## [2026-12-24] — Amazô Telegram v1.4: Memória Persistente (12 msgs), Conversa Fluida, Oferta ao Vivo & Blindagem de Escopo
+
+- **Workflow atualizado e publicado:** `[Hub OS] Amazô Pública — CRAG Multi-Cliente (@Amazoagent_bot)` (`GcshtxJYIVBxhsh5`, `liveVersionId = 1ab030f6-3448-4100-a12d-9b33025736fb`).
+- **Memória persistente isolada por pessoa (`public.n8n_chat_histories`):**
+  - `Carregar Brand e Docs CRAG` agora carrega as últimas **12 mensagens (6 trocas completas)** da sessão `amazo_tg:<chat_id>` (separada da Mazô `mazo:<chat_id>` e isolada entre clientes).
+  - Novo nó `Salvar Historico Amazo` (`n8n-nodes-base.postgres`, `onError: continueRegularOutput`, `position: [2912, 416]`) conectado às 3 saídas de atendimento (`Redigir Resposta Brand dAgua`, `Pedir Esclarecimento`, `Recusa Segura CRAG`) executando **após** o envio no Telegram (`position: [2912, 192]`).
+- **Conversa fluida e natural (anti-repetição):**
+  - `Juiz CRAG (Subworkflow Router)` passa a receber `historico_recente` e `offer_json` para não cortar continuações naturais (`"sim"`, `"e o completo?"`, `"obrigado"`).
+  - `Redigir Resposta Brand dAgua` proíbe repetir apresentação fixa quando há histórico ou pergunta direta, mantendo CNV (máx. 1 pergunta aberta por resposta) e tom acolhedor.
+- **Oferta ao vivo & blindagem de escopo:**
+  - `Carregar Brand e Docs CRAG` aplica filtro estrito `access_scope = 'public_amazo'` (para `hub`) ou `'client_tenant'` (para clientes isolados), e carrega `app_settings.lp_offer_config` em tempo real (0s).
+- **Vocabulário inclusivo / antirracista:** removidos termos residuais com radical `clar-` em `Montar Resposta Comando` e `Executar Gota LLM (Subworkflow Router)`.
+- **Observação de validação:** `validate_workflow` apontou apenas aviso pré-existente (`TOP_LEVEL_ITEMS_OVER_CEILING` — 24 nós sem agrupamento visual no canvas); nenhuma falha de execução ou conexão.
+- **Hotfix `v1.4.1` (Resiliência `ECONNRESET` — `liveVersionId = f5648319-afff-4b13-92b7-d6de24e0efdf`):**
+  - Execução `#111` confirmou que memória (`historico_recente`), `Juiz CRAG`, oferta ao vivo (`lp_offer_config`) e redação fluida funcionaram 100% (zero apresentação repetitiva e preços `V10.28.1` corretos), mas `Enviar Resposta Amazo` sofreu queda transitória `read ECONNRESET` na API do Telegram por falta de retentativa.
+  - Ativado `retryOnFail: true` em `Enviar Resposta Amazo` (`4x / 2000ms`), `Baixar Audio Telegram` (`3x / 3000ms`), `Transcrever Audio (Groq Whisper)` (`3x / 3000ms`), `Carregar Brand e Docs CRAG` (`3x / 2000ms`) e `Salvar Historico Amazo` (`3x / 2000ms` mantendo `continueRegularOutput`).
+
+## [2026-12-23] — Etapa 1A: Fundação do Data Lake Medalhão (Camada Prata + Ouro + RLS) no Supabase
+
+- **Arquivo versionado:** `supabase/02_datalake_medallion_v1.sql` aplicado em produção (`bcdyxnauokxikrtmhnlm`) via migration `datalake_medallion_v1_silver_gold_and_rls`.
+- **Segurança (`RLS`):**
+  - Habilitado **RLS** (*Row-Level Security*) + 4 policies (`SELECT`/`UPDATE` próprio usuário ou Super Admin; `INSERT`/`DELETE` Super Admin) em `public.notifications`.
+  - Criadas tabelas `public.mazo_po_decisions_backlog` (Cofre de Ideias, Decisões de PO e Aprendizados da Mazô) e `public.amazo_sanitized_insights` (telemetria sanitizada sem PII/LGPD) com **RLS ativo desde o nascimento** (Super Admin / `service_role`).
+- **Camada Prata (`public.crag_documents`):**
+  - Adicionadas colunas `access_scope` (`CHECK`: `'public_amazo'`, `'private_mazo'`, `'client_tenant'`, padrão `'public_amazo'`), `domain`, `source_repo`, `source_path`, `chunk_index`, `content_hash` e `updated_at`.
+  - Criado índice único parcial (`idx_crag_documents_lineage_unique`) para *UPSERT* idempotente no pipeline ELT do n8n sem conflitar com as 6 linhas existentes (todas `public_amazo`, `approved = true`, `embedding = NULL` até Etapa 1B).
+  - Atualizada `public.match_crag_documents` removendo a assinatura antiga de 4 parâmetros e aplicando `p_allowed_scopes text[] DEFAULT ARRAY['public_amazo']` (*Secure by Default*) + `SET search_path = public`, com execução restrita a `service_role`.
+- **Camada Ouro (6 Views SQL com `security_invoker = true`, restritas a `service_role`):**
+  - `public.gold_amazo_public_knowledge` (estritamente `public_amazo` + `approved = true` + tenant ativo).
+  - `public.gold_mazo_private_knowledge` (`private_mazo` + `public_amazo` do tenant `hub`).
+  - `public.vw_gold_linkdagua_resumo` (snapshot ao vivo: `6` profiles / `4` ativos / `1` demo, `47` cartões / `7` públicos / `1.999` scans, `36` leads reais, `1` avaliação publicada, `1` feedback, `lp_offer_config`).
+  - `public.vw_gold_linkdagua_vencimentos` (cartões vencendo em até 30 dias ou vencidos, sem `client_email` PII).
+  - `public.vw_gold_linkdagua_leads_e_feedbacks` (feed unificado: leads reais + feedbacks + avaliações).
+  - `public.gold_po_bi_metrics` (funil `lp_funnel_events`, dúvidas sanitizadas `amazo_sanitized_insights`, backlog PO e saúde dos documentos CRAG).
+- **Próximos passos (Onda 1):**
+  - **Etapa 1B:** blindar `OY4KiFMcYJRGzxo4` e `@Amazoagent_bot` para ler exclusivamente `gold_amazo_public_knowledge` (e verificar `lp_offer_config` dinâmico) antes de carregar qualquer documento `private_mazo`; criar pipeline ELT automático no n8n (GitHub Webhook → Embeddings Gemini → Supabase Prata) com fontes `V10.28.1` + `private_mazo`.
+  - **Etapa 1C:** evoluir Mazô (`pnlkFsWccLd6RpqV`) com modos `/po`, `/pitch`, `/canais`, `/nexus` e `/dados` lendo `gold_mazo_private_knowledge`, Views ao vivo e `gold_po_bi_metrics`.
+  - **Etapa 1D:** `Benchmark v2.0` & QA (incluindo 0% de vazamento `private_mazo` → Amazô).
+
 ## [2026-12-21] — Blindagem `V10.25.3` (remoção de URL interna n8n do doc público `02`)
 
 - Removida a URL interna `n8n.encontrodagua.com` de `02-encontro-dagua-hub.md` (`v3.2`) no seed local e no Supabase em produção, mantendo apenas canais públicos voltados ao cliente.
